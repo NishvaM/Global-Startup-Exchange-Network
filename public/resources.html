@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Library — GSEN</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/resources.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="/">GSEN</a>
+    <div class="nav-links">
+      <a href="/dashboard.html">Dashboard</a><a href="/users.html">Discover members</a><a href="/chat.html">Messages</a><a class="active" href="/resources.html">Resources</a><a href="#" id="logoutBtn">Log out</a>
+    </div>
+  </nav>
+  <main class="resource-page">
+    <header class="resource-hero">
+      <span class="eyebrow">MEMBER RESOURCE HUB</span>
+      <h1>Useful knowledge.<br><span>Ready to put into action.</span></h1>
+      <p>Explore practical templates, checklists and guides created for the GSEN startup ecosystem. Sign in to access and download every resource.</p>
+      <div class="resource-meta"><span><strong id="resourceCount">—</strong> resources</span><span>PDF downloads</span><span>Available to all member roles</span></div>
+    </header>
+    <section class="resource-controls" aria-label="Filter resources">
+      <div class="resource-tabs" id="categoryTabs">
+        <button class="active" data-category="all">All resources</button><button data-category="startup">Startups</button><button data-category="investor">Investors</button><button data-category="mentoring">Mentoring</button><button data-category="partnership">Partnerships</button>
+      </div>
+      <input id="resourceSearch" type="search" placeholder="Search templates and guides..." aria-label="Search resources">
+    </section>
+    <div id="resourceMessage" class="resource-message" role="status">Loading your resource library...</div>
+    <section id="resourceGrid" class="resource-grid" aria-live="polite"></section>
+    <aside class="resource-note"><strong>Using these materials</strong><p>These resources are general educational templates. Adapt them to your needs and seek qualified professional advice where appropriate.</p></aside>
+  </main>
+  <script src="js/resources.js"></script>
+</body></html>

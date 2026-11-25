@@ -1,0 +1,25 @@
+GSEN — START HERE (Windows)
+===========================
+
+1. Extract this ZIP.
+2. Open PowerShell inside the extracted `gsen` folder (the folder containing package.json).
+3. Import `database.sql` into MySQL Workbench. This creates the `gsen_db` database and required tables.
+4. Copy `.env.example` to `.env` and edit DB_USER, DB_PASSWORD and JWT_SECRET for your computer.
+5. Run:
+      npm install
+      npm start
+   For development mode:
+      npm run dev
+6. Open http://localhost:3000
+
+Create accounts with different roles (Startup, Investor, Mentor and Local Partner) to test the network.
+After logging in, open Discover members, choose a member and click View profile → Message.
+The Messages page also lets you search members and start a conversation directly.
+
+IMPORTANT
+- Run npm commands from inside the `gsen` folder, not its parent folder.
+- MySQL must be running. The server can start even if the database is not connected; visit
+  http://localhost:3000/api/health to check the database connection.
+- Real-time messaging requires the database tables in database.sql and a logged-in account.
+- Password reset email delivery, investor/admin funding approvals, deployment hardening and
+  production legal policies are not configured in this development build.

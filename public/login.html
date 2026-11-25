@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Global Startup Exchange Network</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">GSEN</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login.html" class="active">Login</a>
+            <a href="/register.html">Register</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-box">
+            <h2>Login to GSEN</h2>
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="userType">I am a:</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Select your role</option>
+                        <option value="startup">Startup</option>
+                        <option value="investor">Investor</option>
+                        <option value="mentor">Mentor</option>
+                        <option value="localpartner">Local Partner</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div class="auth-links">
+                    <a href="/forgot-password.html">Forgot Password?</a>
+                    <p>Don't have an account? <a href="/register.html">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About GSEN</h4>
+                <p>Global Startup Exchange Network helps startups expand internationally by connecting them with mentors, investors, and local partners.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <p>Find members and start a conversation inside GSEN.</p>
+                <ul><li><a href="/users.html">Discover members</a></li><li><a href="/chat.html">Open messages</a></li></ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Global Startup Exchange Network. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+</body>
+</html> 

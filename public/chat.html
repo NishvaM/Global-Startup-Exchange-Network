@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Private conversations between startups, investors, mentors and local partners on GSEN.">
+  <title>Messages | GSEN</title>
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/chat.css">
+</head>
+<body class="messages-page">
+  <nav class="navbar">
+    <a class="logo" href="/">GSEN</a>
+    <div class="nav-links"><a href="/dashboard.html">Dashboard</a><a href="/users.html">Discover members</a><a href="/resources.html">Resources</a><a class="active" href="/chat.html">Messages</a><a href="#" id="logoutBtn">Log out</a></div>
+  </nav>
+  <main class="messaging-shell">
+    <aside class="conversation-panel">
+      <div class="conversation-heading"><div><span class="eyebrow">YOUR NETWORK</span><h1>Messages</h1><p>Connect with people building what’s next.</p></div></div>
+      <label class="chat-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search people or roles…" autocomplete="off"></label>
+      <div class="role-filters" aria-label="Filter by member type">
+        <button class="role-filter active" data-role="all">All</button><button class="role-filter" data-role="startup">Startups</button><button class="role-filter" data-role="investor">Investors</button><button class="role-filter" data-role="mentor">Mentors</button>
+      </div>
+      <div id="chatContacts" class="chat-contacts"><div class="empty-state">Loading your network…</div></div>
+    </aside>
+    <section class="conversation-view" aria-label="Conversation">
+      <header class="conversation-topbar">
+        <div class="selected-person"><div class="avatar avatar-placeholder" id="headerAvatar">GS</div><div><h2 id="currentChatUser">Choose someone to message</h2><p id="userStatus">Your conversations will appear here</p></div></div>
+        <a href="/users.html" class="view-profile-link">Find people <span>↗</span></a>
+      </header>
+      <div id="chatMessages" class="chat-messages"><div class="welcome-chat"><div class="welcome-icon">✦</div><h2>Good things start with a conversation.</h2><p>Choose a startup, investor, mentor or local partner to begin a direct conversation.</p><a href="/users.html" class="btn btn-primary">Explore the network</a></div></div>
+      <div id="typingIndicator" class="typing-indicator" aria-live="polite"></div>
+      <form id="messageForm" class="message-composer">
+        <textarea id="messageInput" rows="1" maxlength="5000" placeholder="Select a person to start messaging…" disabled></textarea>
+        <div class="composer-footer"><span>Be professional. Build meaningful connections.</span><button class="btn btn-primary" id="sendButton" type="submit" disabled>Send message <span>↑</span></button></div>
+      </form>
+      <div id="chatNotice" class="chat-notice" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Global Startup Exchange Network</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">GSEN</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login.html">Login</a>
+            <a href="/register.html" class="active">Register</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-box">
+            <h2>Create Your Account</h2>
+            <div class="user-type-selector">
+                <h3>I am a:</h3>
+                <div class="user-type-buttons">
+                    <button class="user-type-btn active" data-type="startup">Startup</button>
+                    <button class="user-type-btn" data-type="investor">Investor</button>
+                    <button class="user-type-btn" data-type="mentor">Mentor</button>
+                    <button class="user-type-btn" data-type="localpartner">Local Partner</button>
+                </div>
+            </div>
+
+            <form id="startupForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" name="companyName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="industry">Industry</label>
+                    <input type="text" id="industry" name="industry" required>
+                </div>
+                <div class="form-group">
+                    <label for="stage">Stage</label>
+                    <select id="stage" name="stage" required>
+                        <option value="">Select stage</option>
+                        <option value="idea">Idea Stage</option>
+                        <option value="mvp">MVP</option>
+                        <option value="early">Early Stage</option>
+                        <option value="growth">Growth Stage</option>
+                        <option value="scale">Scale Stage</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fundingNeeded">Funding Needed</label>
+                    <input type="number" id="fundingNeeded" name="fundingNeeded" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register as Startup</button>
+            </form>
+
+            <form id="investorForm" class="auth-form">
+                <div class="form-group">
+                    <label for="investorName">Full Name</label>
+                    <input type="text" id="investorName" name="investorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorEmail">Email</label>
+                    <input type="email" id="investorEmail" name="investorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorPassword">Password</label>
+                    <input type="password" id="investorPassword" name="investorPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="investmentFocus">Investment Focus</label>
+                    <input type="text" id="investmentFocus" name="investmentFocus" required>
+                </div>
+                <div class="form-group">
+                    <label for="investmentRange">Investment Range</label>
+                    <input type="text" id="investmentRange" name="investmentRange" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register as Investor</button>
+            </form>
+
+            <form id="mentorForm" class="auth-form">
+                <div class="form-group">
+                    <label for="mentorName">Full Name</label>
+                    <input type="text" id="mentorName" name="mentorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="mentorEmail">Email</label>
+                    <input type="email" id="mentorEmail" name="mentorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="mentorPassword">Password</label>
+                    <input type="password" id="mentorPassword" name="mentorPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="expertise">Expertise</label>
+                    <input type="text" id="expertise" name="expertise" required>
+                </div>
+                <div class="form-group">
+                    <label for="experience">Years of Experience</label>
+                    <input type="number" id="experience" name="experience" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register as Mentor</button>
+            </form>
+
+            <form id="localpartnerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="partnerCompanyName">Company Name</label>
+                    <input type="text" id="partnerCompanyName" name="partnerCompanyName" required>
+                </div>
+                <div class="form-group">
+                    <label for="partnerEmail">Email</label>
+                    <input type="email" id="partnerEmail" name="partnerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="partnerPassword">Password</label>
+                    <input type="password" id="partnerPassword" name="partnerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <input type="text" id="country" name="country" required>
+                </div>
+                <div class="form-group">
+                    <label for="services">Services Offered</label>
+                    <textarea id="services" name="services" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Register as Local Partner</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Already have an account? <a href="/login.html">Login here</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About GSEN</h4>
+                <p>Global Startup Exchange Network helps startups expand internationally by connecting them with mentors, investors, and local partners.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <p>Find members and start a conversation inside GSEN.</p>
+                <ul><li><a href="/users.html">Discover members</a></li><li><a href="/chat.html">Open messages</a></li></ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Global Startup Exchange Network. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+</body>
+</html> 
