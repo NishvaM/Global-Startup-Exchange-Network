@@ -61,11 +61,7 @@ function profileFromBody(body, type) {
     };
 }
 
-
-// ================================
 // REGISTER
-// ================================
-
 router.post('/register', async (req, res) => {
     try {
         const type = String(req.body.userType || '').toLowerCase();
@@ -95,11 +91,10 @@ router.post('/register', async (req, res) => {
             12
         );
 
-        // Convert every optional missing field to SQL NULL
         const params = [
             profile.name ?? null,
             profile.company_name ?? null,
-            profile.email ?? null,
+            profile.email,
             password_hash,
             type,
             profile.industry ?? null,
@@ -113,9 +108,8 @@ router.post('/register', async (req, res) => {
             profile.services_offered ?? null
         ];
 
-        const [result] = await db.execute(
-            `INSERT INTO users
-            (
+        const result = await db.query(
+            `INSERT INTO users (
                 name,
                 company_name,
                 email,
@@ -131,18 +125,21 @@ router.post('/register', async (req, res) => {
                 country,
                 services_offered
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            VALUES (
+                $1, $2, $3, $4, $5, $6, $7,
+                $8, $9, $10, $11, $12, $13, $14
+            )
+            RETURNING id`,
             params
         );
 
         return res.status(201).json({
             message: 'Registration successful.',
-            userId: result.insertId
+            userId: result.rows[0].id
         });
 
     } catch (error) {
-
-        if (error.code === 'ER_DUP_ENTRY') {
+        if (error.code === '23505') {
             return res.status(409).json({
                 error: 'An account with this email already exists.'
             });
@@ -156,11 +153,7 @@ router.post('/register', async (req, res) => {
     }
 });
 
-
-// ================================
 // LOGIN
-// ================================
-
 router.post('/login', async (req, res) => {
     try {
         const email = String(req.body.email || '')
@@ -175,24 +168,28 @@ router.post('/login', async (req, res) => {
             });
         }
 
-        const [rows] = await db.execute(
+        const result = await db.query(
             `SELECT id, name, email, password_hash, type
              FROM users
-             WHERE email = ?
+             WHERE email = $1
              LIMIT 1`,
             [email]
         );
 
+        const user = result.rows[0];
+
         if (
-            !rows.length ||
-            !(await bcrypt.compare(password, rows[0].password_hash))
+            !user ||
+            !(await bcrypt.compare(password, user.password_hash))
         ) {
             return res.status(401).json({
                 error: 'Email or password is incorrect.'
             });
         }
 
-        const user = rows[0];
+        if (!process.env.JWT_SECRET) {
+            throw new Error('JWT_SECRET is not configured.');
+        }
 
         const token = jwt.sign(
             {
@@ -200,7 +197,7 @@ router.post('/login', async (req, res) => {
                 email: user.email,
                 userType: user.type
             },
-            process.env.JWT_SECRET || 'change-this-secret-before-deploying',
+            process.env.JWT_SECRET,
             {
                 expiresIn: '24h'
             }
